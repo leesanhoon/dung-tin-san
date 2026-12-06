@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Đừng Tin Sàn — game nhảy toàn bẫy</title>
+<meta name="description" content="Game nhảy 2D 10 màn toàn bẫy ẩn: sàn sụp, gai trồi, cửa bỏ chạy. Chơi ngay trên trình duyệt.">
+<meta name="theme-color" content="#1d2340">
+<meta property="og:title" content="Đừng Tin Sàn">
+<meta property="og:description" content="10 màn. Vô số cái bẫy. Bạn chết bao nhiêu lần?">
+<meta property="og:image" content="evidence/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%231d2340'/%3E%3Crect x='4' y='3' width='8' height='10' fill='%23ffd23f'/%3E%3Crect x='8' y='6' width='2' height='2' fill='%231d2340'/%3E%3Cpath d='M0 16 L3 12 L6 16 L9 12 L12 16 L15 12 L16 16Z' fill='%23ff6b5b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  html,body{margin:0;height:100%;background:#12162b;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+  #wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+  canvas{display:block;background:#1d2340;image-rendering:auto}
+  #touch{position:fixed;inset:0;pointer-events:none;display:none}
+  #touch.on{display:block}
+  .tb{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom));width:84px;height:84px;border-radius:22px;
+      background:rgba(243,230,200,.14);border:2px solid rgba(243,230,200,.35);color:#f3e6c8;
+      font:800 34px 'Be Vietnam Pro',sans-serif;display:flex;align-items:center;justify-content:center;pointer-events:auto}
+  .tb.down{background:rgba(255,210,63,.35)}
+  #rot{display:none;position:absolute;left:0;right:0;bottom:130px;text-align:center;color:rgba(243,230,200,.5);font:400 15px 'Be Vietnam Pro',sans-serif}
+  @media (orientation:portrait){#touch.on #rot{display:block}}
+  #tl{left:18px} #tr{left:116px} #tj{right:18px;width:110px;border-radius:50%}
+  #tp{top:calc(10px + env(safe-area-inset-top));bottom:auto;right:50%;transform:translateX(50%);width:52px;height:40px;font-size:18px;border-radius:12px}
+</style>
+</head>
+<body>
+<div id="wrap"><canvas id="c" width="960" height="540"></canvas></div>
+<div id="touch">
+  <div class="tb" id="tl">◀</div><div class="tb" id="tr">▶</div>
+  <div class="tb" id="tj">▲</div><div id="rot">Xoay ngang điện thoại để chơi đã hơn ↻</div><div class="tb" id="tp">II</div>
+</div>
+<script src="config.js"></script>
+<script src="levels.js"></script>
+<script src="logic.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
