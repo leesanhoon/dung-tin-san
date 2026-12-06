@@ -1,6 +1,6 @@
-# Đừng Tin Sàn
+# Trust Issues (Đừng Tin Sàn)
 
-Game nhảy 2D chơi trên trình duyệt, gồm 10 màn toàn bẫy ẩn: sàn sụp, gai trồi, cửa bỏ chạy, phím bị đảo, cửa giả, gạch giả. Chết là chơi lại ngay.
+Game nhảy 2D chơi trên trình duyệt (tên cũ: Đừng Tin Sàn), gồm 10 màn toàn bẫy ẩn: sàn sụp, gai trồi, cửa bỏ chạy, phím bị đảo, cửa giả, gạch giả. Chết là chơi lại ngay.
 
 **Chơi:** https://dungtinsan.tanninh.id.vn
 
@@ -18,6 +18,7 @@ Game nhảy 2D chơi trên trình duyệt, gồm 10 màn toàn bẫy ẩn: sàn 
   - `main.js`: vẽ, điều khiển, âm thanh, menu.
 - `tools/solve.js`: bộ giải tự động, chứng minh từng màn qua được bằng thao tác thật (`node tools/solve.js all`).
 - `tools/browser-playtest.js`: chạy lời giải trong Chromium headless và chụp ảnh.
+- `game/gfx.js`: toàn bộ đồ hoạ vẽ bằng code (nền trời đêm nhiều lớp, gạch đá có cỏ, cổng phát sáng, nhân vật có khăn bay).
 - `design/game-brief.md`: thiết kế.
 
 ## Chạy local

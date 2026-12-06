@@ -16,7 +16,7 @@ const ACTS = [{ r: 1 }, { r: 1, j: 1 }, { l: 1 }, { l: 1, j: 1 }, {}, { j: 1 }];
   await pg.goto('http://localhost:8765/index.html?manual=1');
   await pg.waitForFunction(() => window.game && window.game.fontsReady());
   await pg.evaluate(() => document.fonts.ready);
-  await pg.evaluate(() => { game.save.unlocked = 10; game.step(1, true); });
+  await pg.evaluate(() => { game.save.unlocked = 4; game.step(60, true); });
   await pg.screenshot({ path: EV + 'title.png' });
   const report = [];
   for (let i = 0; i < 10; i++) {
@@ -52,6 +52,8 @@ const ACTS = [{ r: 1 }, { r: 1, j: 1 }, { l: 1 }, { l: 1, j: 1 }, {}, { j: 1 }];
   await snap(0, 105, 'l1-death.png');
   await snap(6, 20, 'l7.png');
   await snap(7, 5, 'l8.png');
+  await snap(5, 40, 'l6.png');
+  await snap(3, 30, 'l4.png');
   await snap(8, 90, 'l9-ceiling.png');
   // end screen
   await pg.evaluate(() => { const g = window.game; g.start(9); g.sim.finished = true; g.scene = 'end'; for (let k = 0; k < 240; k++) g.step(1, false); g.step(1, true); });

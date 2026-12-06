@@ -137,7 +137,7 @@
       traps: [
         { g: 'a', kind: 'block', act: 'move', dx: 0, dy: 9, speedKey: 'ceilSpeed', speed: 0.7, kill: true, trig: { x: [3, 31] } }
       ],
-      hints: [{ text: 'Thong thả thôi, không ai đuổi đâu.', x: 3, y: 9 }]
+      hints: [{ text: 'Thong thả thôi, không ai đuổi đâu.', x: 3, y: 11 }]
     });
   })();
 
