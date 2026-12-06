@@ -137,8 +137,8 @@
     ctx.fillText(String(s).normalize('NFC'), x, y);
   }
   function tileRect(x, y, w, h) {
-    ctx.fillStyle = COL.tile; ctx.fillRect(x, y, w, h);
-    ctx.fillStyle = COL.tileEdge; ctx.fillRect(x, y + h - 4, w, 4);
+    ctx.fillStyle = COL.tile; ctx.fillRect(x - 0.5, y - 0.5, w + 1, h + 1);
+    if (y + h < VH - 1) { ctx.fillStyle = COL.tileEdge; ctx.fillRect(x, y + h - 4, w, 4); }
   }
   function spikes(x, y, w, frac) {
     if (frac <= 0) return;
