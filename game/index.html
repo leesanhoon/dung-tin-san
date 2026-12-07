@@ -10,33 +10,43 @@
 <meta property="og:description" content="10 màn. Vô số cái bẫy. Bạn chết bao nhiêu lần?">
 <meta property="og:image" content="evidence/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%231d2340'/%3E%3Crect x='4' y='3' width='8' height='10' fill='%23ffd23f'/%3E%3Crect x='8' y='6' width='2' height='2' fill='%231d2340'/%3E%3Cpath d='M0 16 L3 12 L6 16 L9 12 L12 16 L15 12 L16 16Z' fill='%23ff6b5b'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="fonts/fonts.css?v=6611878">
+<link rel="stylesheet" href="fonts/fonts.css?v=6614173">
 <style>
   html,body{margin:0;height:100%;background:#12162b;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
   #wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
   canvas{display:block;background:#1d2340;image-rendering:auto}
-  #touch{position:fixed;inset:0;pointer-events:none;display:none}
+  #touch{position:fixed;inset:0;pointer-events:none;display:none;transition:opacity .2s}
   #touch.on{display:block}
-  .tb{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom));width:84px;height:84px;border-radius:22px;
-      background:rgba(243,230,200,.14);border:2px solid rgba(243,230,200,.35);color:#f3e6c8;
-      font:800 34px 'Be Vietnam Pro',sans-serif;display:flex;align-items:center;justify-content:center;pointer-events:auto}
-  .tb.down{background:rgba(255,210,63,.35)}
-  #rot{display:none;position:absolute;left:0;right:0;bottom:130px;text-align:center;color:rgba(243,230,200,.5);font:400 15px 'Be Vietnam Pro',sans-serif}
+  /* big invisible touch zones; the drawn buttons inside are only visuals */
+  .zone{position:absolute;pointer-events:auto;touch-action:none}
+  .tb{position:absolute;box-sizing:border-box;border-radius:24px;pointer-events:none;
+      background:rgba(243,230,200,.13);border:2.5px solid rgba(243,230,200,.4);color:#f6ead0;
+      display:flex;align-items:center;justify-content:center;transition:transform .06s,background .06s}
+  .tb svg{width:42%;height:42%;fill:currentColor}
+  .tb.down{background:rgba(255,210,63,.42);border-color:#ffd23f;transform:scale(.94)}
+  #tj{border-radius:50%}
+  #tp{position:absolute;pointer-events:auto;top:calc(8px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);
+      width:56px;height:44px;border-radius:14px;background:rgba(17,20,44,.6);border:2px solid rgba(243,230,200,.35);
+      color:#f6ead0;font:800 18px 'Be Vietnam Pro',sans-serif;display:flex;align-items:center;justify-content:center}
+  #rot{display:none;position:absolute;left:0;right:0;text-align:center;color:rgba(243,230,200,.55);font:400 15px 'Be Vietnam Pro',sans-serif}
   @media (orientation:portrait){#touch.on #rot{display:block}}
-  #tl{left:18px} #tr{left:116px} #tj{right:18px;width:110px;border-radius:50%}
-  #tp{top:calc(10px + env(safe-area-inset-top));bottom:auto;right:50%;transform:translateX(50%);width:52px;height:40px;font-size:18px;border-radius:12px}
 </style>
 </head>
 <body>
 <div id="wrap"><canvas id="c" width="960" height="540"></canvas></div>
 <div id="touch">
-  <div class="tb" id="tl">◀</div><div class="tb" id="tr">▶</div>
-  <div class="tb" id="tj">▲</div><div id="rot">Xoay ngang điện thoại để chơi đã hơn ↻</div><div class="tb" id="tp">II</div>
+  <div class="zone" id="zl">
+    <div class="tb" id="tl"><svg viewBox="0 0 10 10"><path d="M7 1 L2 5 L7 9Z"/></svg></div>
+    <div class="tb" id="tr"><svg viewBox="0 0 10 10"><path d="M3 1 L8 5 L3 9Z"/></svg></div>
+  </div>
+  <div class="zone" id="zj"><div class="tb" id="tj"><svg viewBox="0 0 10 10"><path d="M1 7 L5 2 L9 7Z"/></svg></div></div>
+  <div id="rot">Xoay ngang điện thoại để chơi đã hơn ↻</div>
+  <div id="tp">II</div>
 </div>
-<script src="config.js?v=6611878"></script>
-<script src="levels.js?v=6611878"></script>
-<script src="logic.js?v=6611878"></script>
-<script src="gfx.js?v=6611878"></script>
-<script src="main.js?v=6611878"></script>
+<script src="config.js?v=6614173"></script>
+<script src="levels.js?v=6614173"></script>
+<script src="logic.js?v=6614173"></script>
+<script src="gfx.js?v=6614173"></script>
+<script src="main.js?v=6614173"></script>
 </body>
 </html>

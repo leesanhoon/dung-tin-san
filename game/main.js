@@ -61,13 +61,37 @@
   var touchEl = document.getElementById('touch');
   var isTouch = ('ontouchstart' in window) || matchMedia('(pointer:coarse)').matches || Q.get('touch') === '1';
   if (isTouch) touchEl.classList.add('on');
-  [['tl', 'l'], ['tr', 'r'], ['tj', 'j']].forEach(function (pair) {
-    var el = document.getElementById(pair[0]);
-    function on(e) { e.preventDefault(); audio(); touchHeld[pair[1]] = true; el.classList.add('down'); }
-    function off(e) { e.preventDefault(); touchHeld[pair[1]] = false; el.classList.remove('down'); }
-    el.addEventListener('pointerdown', on); el.addEventListener('pointerup', off);
-    el.addEventListener('pointercancel', off); el.addEventListener('pointerleave', off);
-  });
+  // Touch: two big zones. Left zone = move (finger x decides left/right, slide to switch
+  // without lifting). Right zone = jump. Multi-touch: one finger moves while another jumps.
+  var zl = document.getElementById('zl'), zj = document.getElementById('zj');
+  var vis = { l: document.getElementById('tl'), r: document.getElementById('tr'), j: document.getElementById('tj') };
+  var ptrs = {}, splitX = 0;
+  function syncTouch() {
+    var s = { l: false, r: false, j: false };
+    for (var id in ptrs) s[ptrs[id]] = true;
+    ['l', 'r', 'j'].forEach(function (k) {
+      if (s[k] && !touchHeld[k] && navigator.vibrate) { try { navigator.vibrate(8); } catch (e) {} }
+      touchHeld[k] = s[k]; vis[k].classList.toggle('down', s[k]);
+    });
+  }
+  function moveDir(e) { return e.clientX < splitX ? 'l' : 'r'; }
+  function bindZone(el, pick) {
+    el.addEventListener('pointerdown', function (e) {
+      e.preventDefault(); audio();
+      try { el.setPointerCapture(e.pointerId); } catch (er) {}
+      ptrs[e.pointerId] = pick(e); syncTouch();
+    });
+    el.addEventListener('pointermove', function (e) {
+      if (ptrs[e.pointerId] == null) return;
+      e.preventDefault(); var d = pick(e);
+      if (d !== ptrs[e.pointerId]) { ptrs[e.pointerId] = d; syncTouch(); }
+    });
+    function up(e) { if (ptrs[e.pointerId] != null) { delete ptrs[e.pointerId]; syncTouch(); } }
+    el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); el.addEventListener('lostpointercapture', up);
+  }
+  bindZone(zl, moveDir);
+  bindZone(zj, function () { return 'j'; });
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
   document.getElementById('tp').addEventListener('pointerdown', function (e) {
     e.preventDefault(); audio();
     if (scene === 'play') scene = 'pause'; else if (scene === 'pause') scene = 'play';
@@ -87,24 +111,46 @@
 
   // ---------- layout ----------
   var DPR = 1, cache = {};
-  var touchEls = ['tl', 'tr', 'tj'].map(function (id) { return document.getElementById(id); });
+  function px(el, x, y, w, h) { el.style.left = x + 'px'; el.style.top = y + 'px'; el.style.width = w + 'px'; el.style.height = h + 'px'; }
+  function layoutTouch(vw, vh) {
+    // returns the rect available to the game canvas
+    var rot = document.getElementById('rot');
+    if (vw > vh) {
+      // landscape: controls live in side gutters (never cover the level), drawn as tall pads.
+      // The invisible touch zones are far bigger than the drawings and also reach over the
+      // game area, so a thumb that drifts still hits.
+      var gut = Math.max(140, Math.min(210, vw * 0.18)), pad = 10, gap = 8;
+      var bw = (gut - pad - gap - 6) / 2, bh = Math.min(vh * 0.46, 190);
+      var zTop = vh * 0.3, zH = vh - zTop; // stay below the in-game 'skip' button
+      px(zl, 0, zTop, vw * 0.42, zH);
+      px(zj, vw * 0.62, zTop, vw * 0.38, zH);
+      var by = vh - pad - bh - zTop;
+      px(vis.l, pad, by, bw, bh); px(vis.r, pad + bw + gap, by, bw, bh);
+      var jd = Math.min(gut - 2 * pad + 4, bh); px(vis.j, vw * 0.38 - pad - jd, vh - pad - jd - zTop - (bh - jd) / 2, jd, jd);
+      splitX = pad + bw + gap / 2;
+      return { w: vw - 2 * gut, h: vh, top: 0 };
+    }
+    // portrait: game on top, big control pad below
+    var top = 52, gameH = Math.min(vh * 0.42, (vw - 8) * VH / VW);
+    var padTop = top + gameH + 16, areaH = vh - padTop - 10;
+    var bp = Math.max(84, Math.min(140, Math.min(areaH * 0.62, vw * 0.27))), gp = bp * 0.12, p2 = 16;
+    var by = Math.max(padTop + 40, vh - bp - Math.max(48, areaH * 0.14)); // low, where thumbs rest
+    px(zl, 0, padTop, vw * 0.62, vh - padTop);
+    px(zj, vw * 0.62, padTop, vw * 0.38, vh - padTop);
+    px(vis.l, p2, by - padTop, bp, bp); px(vis.r, p2 + bp + gp, by - padTop, bp, bp);
+    var jp = bp * 1.15; px(vis.j, vw * 0.38 - p2 - jp, by - padTop - (jp - bp) / 2, jp, jp);
+    splitX = p2 + bp + gp / 2;
+    rot.style.top = (padTop - 4) + 'px';
+    return { w: vw - 8, h: gameH, top: top };
+  }
   function resize() {
     var vw = window.innerWidth, vh = window.innerHeight, wrap = document.getElementById('wrap');
     var availW = vw, availH = vh;
     wrap.style.alignItems = 'center'; wrap.style.paddingTop = '0';
     if (isTouch) {
-      if (vw > vh) {
-        var gut = Math.min(150, Math.max(110, vw * 0.15));
-        availW = vw - gut * 2;
-        var bsz = Math.min(gut - 24, 96);
-        touchEls[0].style.cssText = 'left:8px;width:' + ((gut - 22) / 2) + 'px;height:' + bsz + 'px';
-        touchEls[1].style.cssText = 'left:' + (14 + (gut - 22) / 2) + 'px;width:' + ((gut - 22) / 2) + 'px;height:' + bsz + 'px';
-        touchEls[2].style.cssText = 'right:8px;width:' + (gut - 16) + 'px;height:' + (gut - 16) + 'px';
-      } else {
-        availH = vh - 150;
-        wrap.style.alignItems = 'flex-start'; wrap.style.paddingTop = '60px';
-        touchEls.forEach(function (el) { el.style.cssText = ''; });
-      }
+      var r = layoutTouch(vw, vh);
+      availW = r.w; availH = r.h;
+      if (r.top) { wrap.style.alignItems = 'flex-start'; wrap.style.paddingTop = r.top + 'px'; }
     }
     var s = Math.min(availW / VW, availH / VH);
     cv.style.width = Math.floor(VW * s) + 'px'; cv.style.height = Math.floor(VH * s) + 'px';
@@ -557,7 +603,15 @@
     }
     vignette();
   }
+  var lastCtl = null;
   function render() {
+    // touch zones only capture input while playing; menus use canvas taps
+    var ctl = scene === 'play';
+    if (isTouch && ctl !== lastCtl) {
+      lastCtl = ctl; zl.style.pointerEvents = zj.style.pointerEvents = ctl ? 'auto' : 'none';
+      touchEl.style.opacity = ctl ? '1' : '0.35';
+      if (!ctl) { ptrs = {}; syncTouch(); }
+    }
     hits = [];
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     if (scene === 'title') drawTitle();
