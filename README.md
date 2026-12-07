@@ -17,6 +17,8 @@ Game nhảy 2D chơi trên trình duyệt, gồm 10 màn toàn bẫy ẩn: sàn 
   - `config.js`: các thông số tinh chỉnh (trọng lực, tốc độ...).
   - `main.js`: vẽ, điều khiển, âm thanh, menu.
 - `tools/solve.js`: bộ giải tự động, chứng minh từng màn qua được bằng thao tác thật (`node tools/solve.js all`).
+- `tools/test.js`: test hồi quy (lỗi giật khi đảo phím + mọi màn đều qua được).
+- `tools/difficulty.js`: đo độ khó bằng cách chạy lời giải với sai lệch thời gian kiểu người thật.
 - `tools/browser-playtest.js`: chạy lời giải trong Chromium headless và chụp ảnh.
 - `game/gfx.js`: toàn bộ đồ hoạ vẽ bằng code (nền trời đêm nhiều lớp, gạch đá có cỏ, cổng phát sáng, nhân vật có khăn bay).
 - `design/game-brief.md`: thiết kế.

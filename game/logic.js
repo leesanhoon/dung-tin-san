@@ -31,7 +31,7 @@
       return {
         def: t, kind: t.kind, tw: tw, th: th,
         x: g.x0 * T, y: g.y0 * T, w: tw * T, h: th * T, ox: g.x0 * T, oy: g.y0 * T,
-        state: 'idle', timer: 0, vy: 0, frac: t.kind === 'spike' ? 0 : 1,
+        state: 'idle', timer: 0, vy: 0, frac: t.kind === 'spike' ? (t.visible ? 1 : 0) : 1,
         solid: t.kind === 'block', popT: 0
       };
     });
@@ -115,6 +115,12 @@
         if (dist <= sp) { t.x = tx; t.y = ty; t.state = 'done'; }
         else { t.x += dx / dist * sp; t.y += dy / dist * sp; }
         t.mvx = dist <= sp ? 0 : dx / dist * sp;
+      } else if (t.kind === 'spike' && d.act === 'move') { // sliding spike strip
+        t.frac = 1;
+        var ssp = d.speed, stx = t.ox + d.dx * T, sty = t.oy + (d.dy || 0) * T;
+        var sdx = stx - t.x, sdy = sty - t.y, sd = Math.sqrt(sdx * sdx + sdy * sdy);
+        if (sd <= ssp) { t.x = stx; t.y = sty; t.state = 'done'; }
+        else { t.x += sdx / sd * ssp; t.y += sdy / sd * ssp; }
       } else if (t.kind === 'spike') {
         if (t.frac < 1 && t.popT === 0) t.frac = Math.min(1, t.frac + tune.spikeRise);
         else if (d.pop) {
@@ -144,11 +150,12 @@
     if (lv.status !== 'play') return;
     var p = lv.p, def = lv.def;
 
-    // control-flip zones
+    // control-flip zones: one-way latches crossed in order (never un-trigger when pushed back)
     var ptx = Math.floor((p.x + p.w / 2) / T);
     if (def.zones) {
-      var inv = false;
-      for (var z = 0; z < def.zones.length; z++) if (ptx >= def.zones[z].at) inv = def.zones[z].invert;
+      if (lv.zi == null) lv.zi = 0;
+      var inv = lv.invert;
+      while (lv.zi < def.zones.length && ptx >= def.zones[lv.zi].at) { inv = def.zones[lv.zi].invert; lv.zi++; }
       if (inv !== lv.invert) { lv.invert = inv; this.ev('flip', { on: inv }); }
     }
 
@@ -226,6 +233,8 @@
       var tg = tr.def.trig, fire = false;
       if (tg.x && ptx >= tg.x[0] && ptx <= tg.x[1]) fire = true;
       if (tg.stand && p.onGround && p.on === tr) fire = true;
+      if (fire && tg.air && p.onGround) fire = false;   // only when the player is mid-jump
+      if (fire && tg.ground && !p.onGround) fire = false;
       if (fire) { tr.state = 'armed'; tr.timer = tr.def.delay || 0; if (!tr.timer) { tr.state = 'active'; this.ev('trap', { kind: tr.kind }); } }
     }
 

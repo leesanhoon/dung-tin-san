@@ -14,9 +14,9 @@
     deathPause: { value: 40,   min: 10,  max: 90,  step: 1 },
     winPause:   { value: 30,   min: 10,  max: 90,  step: 1 },
     trapFallG:  { value: 0.5,  min: 0.1, max: 1.5, step: 0.05 },
-    doorSpeed:  { value: 9,    min: 2,   max: 20,  step: 0.5 },
-    spikeRise:  { value: 0.25, min: 0.05, max: 1,  step: 0.05 },
-    ceilSpeed:  { value: 0.7,  min: 0.2, max: 2,   step: 0.05 }
+    doorSpeed:  { value: 11,    min: 2,   max: 20,  step: 0.5 },
+    spikeRise:  { value: 0.34, min: 0.05, max: 1,  step: 0.05 },
+    ceilSpeed:  { value: 0.85,  min: 0.2, max: 2,   step: 0.05 }
   };
   var tune = {};
   for (var k in TUNE) tune[k] = TUNE[k].value;

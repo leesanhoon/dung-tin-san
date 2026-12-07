@@ -422,7 +422,7 @@
     text(String(sim.deaths), VW - 72, 28, 18 * b, deathBump > 0.1 ? P.spike : P.text, 'left', 800);
     if (!isTouch) text('Esc tạm dừng · R chơi lại', VW - 16, 58, 12, P.dim, 'right', 400);
     if (lv.def.skip && lv.status === 'play') {
-      btn(VW - 176, 70, 160, 40, 'Bỏ qua màn ⏭', function () { if (sim.lv.status === 'play') sim.skip(); handleEvents(); }, { size: 16, danger: true });
+      btn(VW - 176, 70, 160, 40, 'Bỏ qua màn »', function () { if (sim.lv.status === 'play') sim.skip(); handleEvents(); }, { size: 16, danger: true });
     }
     if (flipFlash > 0) {
       var s = 1 + Math.sin(flipFlash * 0.3) * 0.08;
