@@ -2,7 +2,7 @@
 
 Game nhảy 2D chơi trên trình duyệt (tên cũ: Đừng Tin Sàn), gồm 10 màn toàn bẫy ẩn: sàn sụp, gai trồi, cửa bỏ chạy, phím bị đảo, cửa giả, gạch giả. Chết là chơi lại ngay.
 
-**Chơi:** https://dungtinsan.tanninh.id.vn
+**Chơi:** https://trustissues.tanninh.id.vn
 
 ![title](game/evidence/title.png)
 
