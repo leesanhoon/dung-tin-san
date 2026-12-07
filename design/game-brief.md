@@ -1,4 +1,4 @@
-# Đừng Tin Sàn — game brief
+# Trust Issues — game brief
 
 ## Pitch
 Game nhảy vượt chướng ngại 2D, mỗi màn vừa một màn hình, nhìn thì dễ nhưng đầy bẫy ẩn: sàn sụp, gai trồi, cửa ra bỏ chạy, phím bị đảo, nút "bỏ qua màn" là bẫy. Chết là hồi sinh ngay, có đếm số lần chết. Người chơi thắng bằng trí nhớ và sự nghi ngờ.

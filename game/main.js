@@ -496,7 +496,7 @@
     var bounce = Math.abs(Math.sin(gt * 0.18)) * 2;
     GFX.hero(ctx, { x: pp.x, y: pp.y - bounce, w: 20, h: 24, face: pp.face }, { scarf: tScarf, blink: (gt % 180) < 8 });
     drawLogo(VW / 2, 92);
-    text('Đừng tin sàn · 10 màn toàn bẫy · chết là chơi lại ngay', VW / 2, 160, 19, P.text, 'center', 400);
+    text('Nhìn vậy thôi chứ không phải vậy · 10 màn toàn bẫy', VW / 2, 160, 19, P.text, 'center', 400);
     for (var i = 0; i < LEVELS.length; i++) {
       (function (i) {
         var col = i % 5, row = (i / 5) | 0, x = VW / 2 - 300 + col * 124, y = 206 + row * 96;
